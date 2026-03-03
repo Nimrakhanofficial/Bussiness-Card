@@ -1,0 +1,370 @@
+<!--
+NA-Cosmetics — 4-Page Responsive Website (HTML + CSS)
+Files included below. Save each section to its own file with the exact filename.
+
+Files:
+- index.html         (Home)
+- products.html      (Products)
+- about.html         (About Us)
+- contact.html       (Contact)
+- assets/styles.css  (Shared CSS)
+- assets/images/*    (place hero.jpg, logo.png, product images)
+
+How to use:
+1. Create a project folder `na-cosmetics-site`.
+2. Inside it create an `assets` folder and another subfolder `assets/images`.
+3. Save the `styles.css` contents into `assets/styles.css`.
+4. Save each HTML block below into files named as above (index.html, products.html, about.html, contact.html).
+5. Replace placeholder images in `assets/images` with your own (hero.jpg, logo.png, product1.jpg...)
+6. Open `index.html` in your browser to preview. All pages use the same stylesheet.
+
+Notes:
+- This is HTML + CSS only with a tiny JS for form validation in contact page (inline). If you prefer NO JS at all, let me know.
+- Color theme: soft pink & white. Minimal & elegant.
+-->
+
+
+
+<!-- ===================== index.html ===================== -->
+<!-- Save as index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NA-Cosmetics — Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<style>
+/* Save this as assets/styles.css */
+:root{
+  --bg:#fff5fb;
+  --accent:#ff6fa3;
+  --accent-2:#ff8fb8;
+  --muted:#7d5a67;
+  --text:#2b2630;
+  --card-bg: #ffffff;
+  --radius:14px;
+  --max-width:1100px;
+}
+*{box-sizing:border-box}
+body{font-family:Inter, Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, Arial; margin:0;background:linear-gradient(180deg,#fff 0%,var(--bg) 100%);color:var(--text)}
+.container{max-width:var(--max-width);margin:0 auto;padding:28px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.brand h1{font-size:20px;margin:0}
+.nav{display:flex;gap:12px}
+.nav a{padding:10px 14px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:600}
+.nav a.active, .nav a:hover{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff}
+.hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:20px}
+.hero__left h2{font-size:34px;margin:0 0 12px}
+.hero__left p{margin:0 0 18px;color:var(--muted)}
+.btn{display:inline-block;padding:12px 18px;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;text-decoration:none;font-weight:700}
+.card{background:var(--card-bg);border-radius:var(--radius);box-shadow:0 12px 30px rgba(11,7,14,0.06);padding:18px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+.product{border-radius:12px;overflow:hidden}
+.product img{width:100%;height:220px;object-fit:cover;display:block}
+.product .info{padding:12px}
+.product .price{font-weight:800;color:var(--accent)}
+.footer{margin-top:34px;padding:18px;text-align:center;color:var(--muted)}
+.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:1000px){.hero{grid-template-columns:1fr}.products{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:680px){.products{grid-template-columns:1fr}.nav{display:none}.header{flex-direction:column;align-items:flex-start}.brand h1{font-size:18px}}
+
+/* Contact form */
+.form-row{display:flex;gap:10px}
+.form-row input{flex:1}
+input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(43,38,48,0.06);font-size:14px}
+textarea{min-height:120px}
+.btn--ghost{background:transparent;border:1px solid rgba(43,38,48,0.06);color:var(--text)}
+
+/* small helper */
+.kv{font-size:13px;color:var(--muted)}
+
+/* print */
+@media print{.nav,.btn{display:none}}
+
+</style>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img src="/pink-cosmetic-ad_52683-8498.jpg" alt="NA-Cosmetics logo">
+        <h1>NA-Cosmetics</h1>
+      </div>
+      <nav class="nav">
+        <a href="index.html" class="active">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero__left">
+        <h2>Glow Naturally — Beauty You Can Trust</h2>
+        <p>At NA-Cosmetics we blend nature and science to create gentle, effective products that bring out your best glow.</p>
+        <a href="products.html" class="btn">Shop Bestsellers</a>
+      </div>
+      <div class="card">
+        <img src="/rgs.jpeg" alt="Hero" style="width:100%;height:300px;object-fit:cover;border-radius:10px;display:block">
+        <div style="margin-top:12px;">
+          <div class="kv">Featured Product</div>
+          <h3 style="margin:6px 0">Rose Glow Serum</h3>
+          <div class="kv">Hydrates • Brightens • Lightweight</div>
+          <div style="display:flex;gap:10px;margin-top:12px;">
+            <a href="products.html" class="btn">Buy Now</a>
+            <a href="contact.html" class="btn btn--ghost">Book Consultation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3 style="margin-top:30px">Popular Products</h3>
+      <div class="products">
+        <div class="product card">
+          <img src="/rgs.jpeg" alt="Product">
+          <div class="info">
+            <div class="kv">Rose Glow Serum</div>
+            <div class="price">PKR 1,599</div>
+          </div>
+        </div>
+        <div class="product card">
+          <img src="/smf.webp" alt="Product">
+          <div class="info">
+            <div class="kv">Silk Matte Foundation</div>
+            <div class="price">PKR 1,299</div>
+          </div>
+        </div>
+        <div class="product card">
+          <img src="/hfc.jpg" alt="Product">
+          <div class="info">
+            <div class="kv">Herbal Face Cleanser</div>
+            <div class="price">PKR 899</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+   
+  </div>
+</body>
+</html>
+
+
+<!-- ===================== products.html ===================== -->
+<!-- Save as products.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NA-Cosmetics — Products</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="container">
+   
+    <main style="margin-top:18px">
+      <h2>Our Products</h2>
+      <p class="kv">Browse by category — Skin, Makeup, Hair, and Accessories</p>
+
+      <div style="margin-top:14px" class="products">
+        <!-- repeatable product card -->
+        <div class="product card">
+          <img src="/rgs.jpeg" alt="Product">
+          <div class="info">
+            <div class="kv">Rose Glow Serum</div>
+            <div class="price">PKR 1,599</div>
+          </div>
+        </div>
+
+        <div class="product card">
+          <img src="/smf.webp" alt="Product">
+          <div class="info">
+            <div class="kv">Silk Matte Foundation</div>
+            <div class="price">PKR 1,299</div>
+          </div>
+        </div>
+
+        <div class="product card">
+          <img src="/hfc.jpg" alt="Product">
+          <div class="info">
+            <div class="kv">Herbal Face Cleanser</div>
+            <div class="price">PKR 899</div>
+          </div>
+        </div>
+
+        <div class="product card">
+          <img src="/nho.jpeg" alt="Product">
+          <div class="info">
+            <div class="kv">Nourish Hair Oil</div>
+            <div class="price">PKR 799</div>
+          </div>
+        </div>
+
+        <div class="product card">
+          <img src="/li.webp" alt="Product">
+          <div class="info">
+            <div class="kv">Lip Velvet</div>
+            <div class="price">PKR 499</div>
+          </div>
+        </div>
+
+        <div class="product card">
+          <img src="/glo.webp" alt="Product">
+          <div class="info">
+            <div class="kv">Glow Face Mask</div>
+            <div class="price">PKR 699</div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    
+  </div>
+</body>
+</html>
+
+
+<!-- ===================== about.html ===================== -->
+<!-- Save as about.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NA-Cosmetics — About</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="container">
+   
+    <main style="margin-top:18px">
+      <div class="grid-two">
+        <div class="card">
+          <h2>Our Story</h2>
+          <p class="kv">NA-Cosmetics started with a simple belief: natural ingredients can deliver modern beauty results without harmful chemicals. We craft formulations in small batches and test for safety and efficacy.</p>
+          <p class="kv">Mission: To empower confidence through clean, accessible beauty.</p>
+        </div>
+
+        <div class="card">
+          <h2>Why Choose Us</h2>
+          <ul class="kv">
+            <li>Cruelty-free</li>
+            <li>Paraben & Sulfate free</li>
+            <li>Sustainably sourced ingredients</li>
+            <li>Affordable luxury</li>
+          </ul>
+        </div>
+      </div>
+
+      <section style="margin-top:18px">
+        <h3>Our Team</h3>
+        <div class="products">
+          <div class="card product">
+            <img src="/s.webp" alt="Team" style="height:160px">
+            <div class="info"><div class="kv">Sara</div><div class="kv">Founder & Chemist</div></div>
+          </div>
+          <div class="card product">
+            <img src="/m.jpg" alt="Team" style="height:160px">
+            <div class="info"><div class="kv">Ali</div><div class="kv">Head of Marketing</div></div>
+          </div>
+          <div class="card product">
+            <img src="/a.jpeg" alt="Team" style="height:160px">
+            <div class="info"><div class="kv">Mina</div><div class="kv">Customer Care</div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">© NA-Cosmetics</footer>
+  </div>
+</body>
+</html>
+
+
+<!-- ===================== contact.html ===================== -->
+<!-- Save as contact.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NA-Cosmetics — Contact</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img src="assets/images/logo.png" alt="NA-Cosmetics logo">
+        <h1>NA-Cosmetics</h1>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+    </header>
+
+    <main style="margin-top:18px">
+      <div class="grid-two">
+        <div class="card">
+          <h2>Contact Us</h2>
+          <p class="kv">Questions? Wholesale inquiries? Send us a message and we'll reply within 24 hours.</p>
+
+          <form onsubmit="return handleSubmit(event)">
+            <div class="form-row">
+              <input type="text" id="name" placeholder="Your name" required>
+              <input type="email" id="email" placeholder="Email address" required>
+            </div>
+            <div style="margin-top:10px">
+              <input type="text" id="subject" placeholder="Subject" required>
+            </div>
+            <div style="margin-top:10px">
+              <textarea id="message" placeholder="Message"></textarea>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button class="btn" type="submit">Send Message</button>
+              <a href="index.html" class="btn btn--ghost">Back</a>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Visit Us</h3>
+          <p class="kv">Address:Gulshan e Maymar, Karachi</p>
+          <p class="kv">Phone: +92 3223004719</p>
+          <p class="kv">Email: NA-Cosmetics.com</p>
+
+          <h4 style="margin-top:14px">Shop Hours</h4>
+          <p class="kv">Mon - Sat: 10:00 AM – 7:00 PM</p>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="footer">© NA-Cosmetics</footer>
+  </div>
+
+  <script>
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if(!name || !email){alert('Please fill name and email');return false}
+      alert('Thanks ' + name + '! This demo site does not send emails — plug in your backend or use Formspree');
+      return false;
+    }
+  </script>
+</body>
+</html>
